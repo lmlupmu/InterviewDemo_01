@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 
+
 using UnityEngine;
 
 public class SlingShot : MonoBehaviour
@@ -145,6 +146,7 @@ public class SlingShot : MonoBehaviour
             pendingBoost = false;
             boostMode = true;
             launched = false;
+            FindObjectOfType<GameFailDetector>()?.ResetTimer(); // 通知失败检测器重置计时
         }
 
         if (launched) return;
@@ -155,7 +157,11 @@ public class SlingShot : MonoBehaviour
             Collider2D hit = Physics2D.OverlapPoint(mousePos);
 
             if (hit != null && hit.gameObject == ball)
+            {
+                FindObjectOfType<GameFailDetector>()?.OnPlayerInteract();
+                AudioManager.Instance?.PlayPull();
                 StartCoroutine(DragBall());
+            }
         }
     }
 }

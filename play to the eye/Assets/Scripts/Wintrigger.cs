@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class Wintrigger : MonoBehaviour
+
+
+public class WinTrigger : MonoBehaviour
 {
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Ball")) return;
-        Debug.Log("胜利！");
-        // 重载当前关卡
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        Destroy(gameObject); // 销毁触发器，防止重复触发
+        FindObjectOfType<GameFailDetector>()?.StopDetector(); // 停止失败检测
+        UI.Instance?.ShowVictory();
     }
 }
