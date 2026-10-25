@@ -1,3 +1,12 @@
+# 忽略无关的 Unity 项目
+/FruitGame/
+
+# 忽略 Codely CLI 缓存（100MB+ 的 .db 文件）
+**/.codely*/
+**/.codely-cli*/
+
+# 忽略 .trae 缓存
+.trae-*/
 # This .gitignore file should be placed at the root of your Unity project directory
 #
 # Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore
