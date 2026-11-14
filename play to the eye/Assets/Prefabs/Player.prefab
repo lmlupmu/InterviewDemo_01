@@ -11,8 +11,10 @@ GameObject:
   - component: {fileID: 8610219959124191701}
   - component: {fileID: 9066196682982923909}
   - component: {fileID: 5486940016146463345}
+  - component: {fileID: 7301909324015965143}
   - component: {fileID: 6338481891552587735}
   - component: {fileID: 3628468309195495696}
+  - component: {fileID: 1442464865838311900}
   m_Layer: 0
   m_Name: Player
   m_TagString: Ball
@@ -99,6 +101,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0ddd9d619a7774eaaf59e7fcda76bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &7301909324015965143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282997689545601254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29ead7a58987c224d986623da5d05d3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localControlled: 0
 --- !u!50 &6338481891552587735
 Rigidbody2D:
   serializedVersion: 4
@@ -161,3 +176,26 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0.20020485}
   serializedVersion: 2
   m_Radius: 1.3189734
+--- !u!114 &1442464865838311900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282997689545601254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents:
+  - {fileID: 7301909324015965143}
+  sceneViewId: 0
+  InstantiationId: 0
+  isRuntimeInstantiated: 0

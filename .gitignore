@@ -7,6 +7,21 @@
 
 # 忽略 .trae 缓存
 .trae-*/
+
+# ==== Git 推送准备补充 ====
+# WebGL/本地构建产物（pages3）
+pages3/
+# 个人文件（简历）
+Resume_Unity开发实习.html
+# 编辑器/IDE 缓存
+.trae/
+.idea/
+.vscode/
+# 操作系统垃圾文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.meta.tmp
 # This .gitignore file should be placed at the root of your Unity project directory
 #
 # Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore

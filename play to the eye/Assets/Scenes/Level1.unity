@@ -2219,7 +2219,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e56ac8a38854f5f4180fb652511ccc8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slingShot: {fileID: 1885441592}
 --- !u!60 &926951713
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -3134,6 +3133,10 @@ PrefabInstance:
     - target: {fileID: 282997689545601254, guid: 312961882f50bd848a857867ae42acac, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 1442464865838311900, guid: 312961882f50bd848a857867ae42acac, type: 3}
+      propertyPath: sceneViewId
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8610219959124191701, guid: 312961882f50bd848a857867ae42acac, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4124,6 +4127,10 @@ PrefabInstance:
       propertyPath: m_SortingLayerID
       value: 1322343403
       objectReference: {fileID: 0}
+    - target: {fileID: 5873664938810376483, guid: 37601b991a4ab804e9aca117fe3c1ff2, type: 3}
+      propertyPath: sceneViewId
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6085577239969664508, guid: 37601b991a4ab804e9aca117fe3c1ff2, type: 3}
       propertyPath: m_Name
       value: Slingshot
@@ -4169,17 +4176,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1516041797018642378, guid: 37601b991a4ab804e9aca117fe3c1ff2, type: 3}
   m_PrefabInstance: {fileID: 1885441590}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1885441592 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6937604610572324208, guid: 37601b991a4ab804e9aca117fe3c1ff2, type: 3}
-  m_PrefabInstance: {fileID: 1885441590}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1885441591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aaedbd4d460afb64c9885a8f0ac616ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!120 &1885441593
 LineRenderer:
   serializedVersion: 2
@@ -4348,7 +4344,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e56ac8a38854f5f4180fb652511ccc8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slingShot: {fileID: 1885441592}
 --- !u!60 &1953564508
 PolygonCollider2D:
   m_ObjectHideFlags: 0
