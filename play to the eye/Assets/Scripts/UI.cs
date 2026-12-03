@@ -220,6 +220,10 @@ public class UI : MonoBehaviour
 
         // 所有场景：自动给 Button 绑定点击音效
         RegisterButtonSounds();
+
+        // 场景重载后按钮是全新对象，持久化监听可能指向已销毁的旧 UI → 重新绑定关卡选择的 Back
+        if (scene.name == "MainMenu")
+            BindLevelSelectBackButton();
     }
 
     /// <summary>
@@ -457,6 +461,9 @@ public class UI : MonoBehaviour
         TryBindByName("Btn_Leave", Btn_LeaveRoom);
         TryBindByName("Btn_Copy", Btn_CopyRoomCode);
 
+        // 关卡选择面板（Image_bg_04_dating）里的 Back → 返回分组页（Image_bg_02_fenzu）
+        BindLevelSelectBackButton();
+
         Debug.Log("[UI] AutoBindCriticalButtons 完成");
     }
 
@@ -489,6 +496,25 @@ public class UI : MonoBehaviour
                 btn.onClick.AddListener(action);
                 Debug.Log($"[UI] TryBindByName: '{btn.name}' → {action.Method.Name}");
             }
+        }
+    }
+
+    /// <summary>
+    /// 关卡选择面板（Image_bg_04_dating）里的 "Back" 按钮 → 返回分组页（Image_bg_02_fenzu）。
+    /// 只在该面板内查找，避免误绑其它面板上同名的 Back 按钮。
+    /// </summary>
+    void BindLevelSelectBackButton()
+    {
+        if (levelSelect == null) return;
+        foreach (var btn in levelSelect.GetComponentsInChildren<Button>(true))
+        {
+            if (btn.name != "Back") continue;
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(Btn_BackToModeSelect);
+            if (AudioManager.Instance != null)
+                btn.onClick.AddListener(() => AudioManager.Instance.PlayButton());
+            Debug.Log("[UI] 关卡选择 Back 按钮已绑定 → Btn_BackToModeSelect");
+            return;
         }
     }
 
